@@ -1,0 +1,121 @@
+{
+	"info": {
+		"_postman_id": "minio-api-collection",
+		"name": "MinIO File API",
+		"description": "Collection per testare upload e download file con MinIO",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Upload File",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/files/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"files",
+						"upload"
+					]
+				},
+				"description": "Upload di un file multipart su MinIO.\n\nRisposta di successo:\n```\nFile uploaded successfully: nome-file.pdf\n```"
+			},
+			"response": []
+		},
+		{
+			"name": "Download File",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/files/test-file.pdf",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"files",
+						"test-file.pdf"
+					]
+				},
+				"description": "Download di un file da MinIO.\n\nSostituisci 'test-file.pdf' con il nome del file che vuoi scaricare.\n\nIl file verrà scaricato come attachment."
+			},
+			"response": []
+		},
+		{
+			"name": "Upload File - Error (Empty File)",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "file",
+							"type": "file",
+							"src": []
+						}
+					]
+				},
+				"url": {
+					"raw": "http://localhost:8080/files/upload",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"files",
+						"upload"
+					]
+				},
+				"description": "Test caso d'errore: file vuoto.\n\nRisposta attesa:\n```\n400 Bad Request\nFile is empty\n```"
+			},
+			"response": []
+		},
+		{
+			"name": "Download File - Not Found",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/files/non-existent-file.pdf",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"files",
+						"non-existent-file.pdf"
+					]
+				},
+				"description": "Test caso d'errore: file non esistente.\n\nRisposta attesa:\n```\n404 Not Found\n```"
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseUrl",
+			"value": "http://localhost:8080",
+			"type": "string"
+		}
+	]
+}
